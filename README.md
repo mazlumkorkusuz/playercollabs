@@ -1,3 +1,18 @@
+# Player Collabs
+
+The Player Collabs landing page and the banner/logo images (`public/images`) that outreach emails load.
+
+## How it is served
+
+The site is a static export (`output: "export"` in `next.config.ts`): `npm run build` writes plain files to `out/`.
+On Railway the `Dockerfile` builds it and serves `out/` with nginx (`deploy/`), so no Node/Next server stays
+running; Railway bills by memory and nginx needs about 10 MB. `railway.json` tells Railway to use the Dockerfile
+and checks `/` before switching to a new deploy.
+
+Image URLs stay the same: `https://<domain>/images/Banner1.jpg`.
+
+Local preview after a build: `npm run preview`.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

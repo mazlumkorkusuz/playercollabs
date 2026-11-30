@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "node server.js",
-    "lint": "eslint"
+    "lint": "eslint",
+    "preview": "npx --yes serve out"
   },
   "dependencies": {
     "next": "16.3.6",
