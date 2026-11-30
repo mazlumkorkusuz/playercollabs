@@ -1,0 +1,22 @@
+# start.sh fills in Railway's PORT, and the IPv6 listen line when the container has IPv6
+server {
+    listen __PORT__;
+    __IPV6__
+    root /srv;
+
+    location / {
+        try_files $uri $uri.html $uri/index.html =404;
+    }
+
+    # Banners and logos used in outreach emails
+    location /images/ {
+        add_header Cache-Control "public, max-age=86400";
+    }
+
+    # Hashed Next assets never change
+    location /_next/static/ {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    error_page 404 /404.html;
+}
